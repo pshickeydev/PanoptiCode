@@ -12,41 +12,50 @@ export function Sidebar() {
       gridRow: '1 / -1',
       background: 'var(--bg-secondary)',
       borderRight: '1px solid var(--border)',
-      padding: '16px 0',
       display: 'flex',
       flexDirection: 'column',
-      gap: '4px',
+      alignItems: 'center',
+      paddingTop: '12px',
+      gap: '2px',
     }}>
       <div style={{
-        padding: '0 16px 16px',
-        fontSize: '14px',
+        width: 32,
+        height: 32,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontSize: '18px',
         fontWeight: 700,
-        letterSpacing: '0.05em',
         color: 'var(--accent)',
         fontFamily: 'var(--font-mono)',
+        marginBottom: '16px',
+        border: '1.5px solid var(--accent-dim)',
+        borderRadius: 'var(--radius-md)',
+        letterSpacing: '-0.02em',
       }}>
-        PanoptiCode
+        P
       </div>
       {navItems.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}
           end={item.to === '/'}
+          title={item.label}
           style={({ isActive }) => ({
+            width: 36,
+            height: 36,
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
-            padding: '8px 16px',
-            fontSize: '13px',
-            color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-            background: isActive ? 'var(--bg-card)' : 'transparent',
-            borderLeft: isActive ? '2px solid var(--accent)' : '2px solid transparent',
+            justifyContent: 'center',
+            fontSize: '18px',
+            color: isActive ? 'var(--accent)' : 'var(--text-muted)',
+            background: isActive ? 'var(--accent-dim)' : 'transparent',
+            borderRadius: 'var(--radius-md)',
             textDecoration: 'none',
             transition: 'all 0.15s',
           })}
         >
-          <span style={{ fontSize: '16px' }}>{item.icon}</span>
-          {item.label}
+          {item.icon}
         </NavLink>
       ))}
     </nav>

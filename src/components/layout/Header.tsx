@@ -14,25 +14,36 @@ export function Header() {
       gridRow: 1,
       background: 'var(--bg-secondary)',
       borderBottom: '1px solid var(--border)',
+      boxShadow: '0 1px 0 0 var(--accent-dim)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '0 16px',
-      fontSize: '12px',
+      padding: '0 20px',
+      fontSize: '11px',
+      fontFamily: 'var(--font-mono)',
+      fontWeight: 500,
       color: 'var(--text-secondary)',
+      fontVariantNumeric: 'tabular-nums',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <span style={{
-            width: 8,
-            height: 8,
+            width: 6,
+            height: 6,
             borderRadius: '50%',
             background: connected ? 'var(--green)' : 'var(--red)',
             display: 'inline-block',
+            boxShadow: connected
+              ? '0 0 6px rgba(16, 185, 129, 0.5)'
+              : '0 0 6px rgba(239, 68, 68, 0.5)',
+            animation: connected ? 'pulse-dot 3s ease-in-out infinite' : undefined,
+            color: connected ? 'var(--green)' : 'var(--red)',
           }} />
-          {connected ? 'Connected' : 'Disconnected'}
+          {connected ? 'CONNECTED' : 'DISCONNECTED'}
         </span>
-        <span>{eps} events/s</span>
+        <span style={{ color: 'var(--text-muted)' }}>
+          {eps} evt/s
+        </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
         <span>{totalAgents} agents</span>

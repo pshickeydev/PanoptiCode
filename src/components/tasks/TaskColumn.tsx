@@ -36,25 +36,28 @@ export function TaskColumn({ status, tasks }: { status: TaskStatus; tasks: TaskS
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
-        padding: '8px 4px',
+        padding: '6px 0',
         borderBottom: `2px solid ${STATUS_COLORS[status]}`,
       }}>
         <span style={{
-          fontSize: '12px',
+          fontSize: '10px',
           fontWeight: 600,
-          color: 'var(--text-secondary)',
+          color: 'var(--text-muted)',
           textTransform: 'uppercase',
-          letterSpacing: '0.04em',
+          letterSpacing: '0.06em',
+          fontFamily: 'var(--font-mono)',
         }}>
           {STATUS_LABELS[status]}
         </span>
         <span style={{
-          fontSize: '11px',
+          fontSize: '10px',
           fontFamily: 'var(--font-mono)',
-          color: 'var(--text-muted)',
+          fontWeight: 600,
+          color: tasks.length > 0 ? 'var(--text-secondary)' : 'var(--text-muted)',
           background: 'var(--bg-surface)',
           padding: '0 6px',
           borderRadius: '9999px',
+          fontVariantNumeric: 'tabular-nums',
         }}>
           {tasks.length}
         </span>

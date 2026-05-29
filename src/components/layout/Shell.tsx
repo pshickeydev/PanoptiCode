@@ -16,7 +16,7 @@ export function Shell({ children }: { children: ReactNode }) {
         gridColumn: 2,
         gridRow: 2,
         overflow: 'auto',
-        padding: '16px',
+        padding: '20px',
       }}>
         {children}
       </main>
